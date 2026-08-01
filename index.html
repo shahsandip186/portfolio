@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandip Shah | Educator • Author • Innovative Teacher</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #0d5c56;
+            --accent: #f59e0b;
+            --dark: #134e4a;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #f8fafc;
+            --gradient: linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #0369a1 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.7rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 9.5rem 0 5.5rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero .location {
+            opacity: 0.85;
+            margin-bottom: 2.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #1e293b;
+        }
+
+        .btn-primary:hover {
+            background: #eab308;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section { padding: 5rem 0; }
+        .section-alt { background: white; }
+
+        .section-title {
+            font-size: 2.15rem;
+            text-align: center;
+            margin-bottom: 0.7rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 2.8rem;
+        }
+
+        /* About */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.08rem;
+        }
+
+        .about-content p { margin-bottom: 1.1rem; }
+
+        .highlight-box {
+            background: #ecfdf5;
+            border-left: 5px solid var(--primary);
+            padding: 1.3rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.8rem 0;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            background: white;
+            padding: 1.5rem 1.6rem;
+            border-radius: 14px;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item .meta {
+            color: var(--text-light);
+            font-size: 0.93rem;
+        }
+
+        /* Awards */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .award-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.7rem;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .award-card.featured {
+            background: var(--gradient);
+            color: white;
+            border-top: none;
+        }
+
+        .award-card.featured h3,
+        .award-card.featured p { color: white; }
+
+        .year {
+            display: inline-block;
+            background: var(--accent);
+            color: #1e293b;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.22rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 0.7rem;
+        }
+
+        .award-card.featured .year {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        /* Two column */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.6rem;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info-card ul { list-style: none; }
+
+        .info-card li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .info-card li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Gurukul */
+        .gurukul-box {
+            background: white;
+            border-radius: 18px;
+            padding: 2.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            border-left: 6px solid var(--accent);
+        }
+
+        .gurukul-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: #e2e8f0;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.25s;
+        }
+
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.78));
+            color: white;
+            font-size: 0.78rem;
+            padding: 1.8rem 0.6rem 0.55rem;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: var(--gradient);
+            border-radius: 24px;
+            padding: 3.2rem 2rem;
+            text-align: center;
+            color: white;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .contact-box h2 { color: white; margin-bottom: 1.2rem; }
+
+        .contact-links a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-size: 1.12rem;
+            margin: 0.65rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.93);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            color: white;
+            font-size: 2.6rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1.4rem;
+                gap: 0.9rem;
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.3rem; }
+            .two-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">Sandip Shah</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#innovations">Innovations</a></li>
+                <li><a href="#gallery">Photos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero (LinkedIn button removed) -->
+    <header id="home" class="hero">
+        <div class="container">
+            <h1>Sandip Shah</h1>
+            <p class="subtitle">Educator · Author · Innovative Teacher · Translator</p>
+            <p class="location">Gujarat, India</p>
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">A life dedicated to education, innovation and rural transformation</p>
+
+            <div class="about-content">
+                <p>Born to teacher parents at <strong>Lokbharati Sanosara</strong>, an internationally renowned educational institution. His father was the head of the educational institute at Shetrunji Dam (a branch of Lokbharati). He received primary education there and later at Songarh Gurukul.</p>
+
+                <p>He completed Graduation and Post Graduation from Shamaldas College, Maharaja Krishnakumarsinhji Bhavnagar University, and D.B.Ed from Lokbharati Sanosara.</p>
+
+                <div class="highlight-box">
+                    <strong>Nationwide Best Innovative Teacher Award (2020)</strong><br>
+                    Selected among only 63 innovators from six lakh entries across India. Awarded at Dogra Hall, IIT Delhi.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="timeline-item">
+                <h3>Professor of English</h3>
+                <div class="meta">Graduate & Post Graduate Levels · Lokbharati Sanosara</div>
+            </div>
+            <div class="timeline-item">
+                <h3>Teacher of English</h3>
+                <div class="meta">Songarh Gurukul · Sarvodaya Ashram · Lokvidyalaya Valukad</div>
+            </div>
+            <div class="timeline-item">
+                <h3>English Translator</h3>
+                <div class="meta">Education Commissioner’s Office, Gandhinagar (2009)</div>
+            </div>
+            <div class="timeline-item">
+                <h3>Textbook Expert</h3>
+                <div class="meta">Gujarat State School Textbook Board (2004 – 2010)</div>
+            </div>
+            <div class="timeline-item">
+                <h3>Key Resource Person</h3>
+                <div class="meta">GCERT · BISAG · NEP 2020 Vidya Pravesh Training</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards" class="section">
+        <div class="container">
+            <h2 class="section-title">Awards & Honours</h2>
+            <div class="awards-grid">
+                <div class="award-card featured">
+                    <span class="year">2020</span>
+                    <h3>Nationwide Best Innovative Teacher Award</h3>
+                    <p>Selected among only 63 innovators from 6 lakh entries. Conferred at IIT Delhi.</p>
+                </div>
+                <div class="award-card">
+                    <span class="year">2024</span>
+                    <h3>Vidyotejak Samman</h3>
+                    <p>Medal, citation & academic kit by Brahmo Samaj, Mehsana.</p>
+                </div>
+                <div class="award-card">
+                    <span class="year">2022 & 2024</span>
+                    <h3>Gujarat Gyanguru Quiz Winner</h3>
+                    <p>Winner of G3Q and Gyanguru Quiz 2.0.</p>
+                </div>
+                <div class="award-card">
+                    <span class="year">2023–24</span>
+                    <h3>Appreciation Letters</h3>
+                    <p>From Hon’ble PM Shri Narendra Modi and Gujarat Education Minister.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Publications & Creative Works</h2>
+            <div class="two-col">
+                <div class="info-card">
+                    <h3>Books & Editing</h3>
+                    <ul>
+                        <li><strong>Garvun Village – Vagar Rokane Ne Ralanara</strong> (Navbharat Sahitya Prakashan)</li>
+                        <li>Editor of <em>Sampark Sadhana</em> for 10 years</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Literary & Theatre</h3>
+                    <ul>
+                        <li>Short story in <em>Shabd Srushti</em></li>
+                        <li>Articles in <em>Akhand Anand</em> & <em>Bal Srishti</em></li>
+                        <li>Wrote and acted in self-composed plays</li>
+                        <li>Portrayed Lord Krishna on stage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovations -->
+    <section id="innovations" class="section">
+        <div class="container">
+            <h2 class="section-title">Major Educational Innovations</h2>
+
+            <div class="gurukul-box">
+                <h3>Live Ancient Gurukul Experiment</h3>
+                <p>Created a fully functional ancient Gurukul on the school campus with nine disciples and two student-gurus. Included traditional elements such as bamboo huts, altar, Sanskrit chanting, animal husbandry, martial training and a ceremonial horse procession. Attracted more than <strong>600 visitors</strong> including educationists and the former Speaker of Gujarat Legislative Assembly. Successfully replicated at Lakaroda.</p>
+            </div>
+
+            <div style="margin-top:2.5rem;" class="two-col">
+                <div class="info-card">
+                    <h3>Other Initiatives</h3>
+                    <ul>
+                        <li>Kutch Earthquake Relief (2001)</li>
+                        <li>Support during Corona epidemic</li>
+                        <li>Introduction of Scheduled Tribe culture</li>
+                        <li>Research on origin of river Shetrunji</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Training & Camps</h3>
+                    <ul>
+                        <li>Certificate in Teaching of English (First Class)</li>
+                        <li>Innovation Programme – Rashtrapati Bhavan (2018)</li>
+                        <li>Rock Climbing – Sri Aurobindo Ashram</li>
+                        <li>NCC Navy & Bodh Gaya Camp</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY with Captions for all 66 -->
+    <section id="gallery" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-subtitle">Complete visual journey from the biodata</p>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-box">
+                <h2>Get in Touch</h2>
+                <div class="contact-links">
+                    <a href="mailto:shahsandip186@gmail.com">✉ shahsandip186@gmail.com</a>
+                    <a href="tel:+916352656892">📞 +91 63526 56892</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Sandip Shah. All rights reserved.</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <img id="lightboxImg" src="" alt="Full size">
+    </div>
+
+    <script>
+        // Captions for all 66 photos
+        const captions = {
+            1: "Portrait of Sandip Shah",
+            2: "Award Ceremony Moment",
+            3: "Live Ancient Gurukul Experiment",
+            4: "With Students at School",
+            5: "Educational Event",
+            6: "Gurukul Activities",
+            7: "Teaching Moment",
+            8: "With Colleagues",
+            9: "Certificate Presentation",
+            10: "National Award Function",
+            11: "Vidyotejak Samman",
+            12: "Gurukul Setup",
+            13: "Students in Traditional Attire",
+            14: "Horse Procession - Gurukul",
+            15: "Group Photo with Visitors",
+            16: "Textbook Work",
+            17: "Training Programme",
+            18: "Nature Education Camp",
+            19: "Flute Performance",
+            20: "Classroom Interaction",
+            21: "Award Receiving Moment",
+            22: "With Education Leaders",
+            23: "School Campus Activity",
+            24: "Creative Writing Session",
+            25: "Certificate of Achievement",
+            26: "Community Engagement",
+            27: "Tree Plantation Drive",
+            28: "Yoga Session with Students",
+            29: "Play Performance",
+            30: "Lord Krishna Role",
+            31: "Innovation Fare Participation",
+            32: "Vidya Pravesh Training",
+            33: "Gyanguru Quiz Winner",
+            34: "Rashtrapati Bhavan Programme",
+            35: "Environment Camp",
+            36: "NCC Navy Camp",
+            37: "Rock Climbing Course",
+            38: "Bodh Gaya Camp",
+            39: "Travel - Himalayan Region",
+            40: "Gandhi Ashram Visit",
+            41: "With Village Artisans",
+            42: "Scheduled Tribe Cultural Event",
+            43: "Student Mentoring",
+            44: "School Function",
+            45: "Parents Meeting",
+            46: "Alumni Interaction",
+            47: "Departmental Conference",
+            48: "Sarvodaya Rally",
+            49: "Cleanliness Drive",
+            50: "Photography Activity",
+            51: "Drawing & Art Session",
+            52: "Street Play",
+            53: "Census 2027 Duty",
+            54: "National Flag Quiz",
+            55: "Suicide Prevention Awareness",
+            56: "Teacher Innovation Fare",
+            57: "With Motibhai Chaudhary",
+            58: "Gram Bharati Event",
+            59: "Lokbharati Campus",
+            60: "Shetrunji River Research",
+            61: "Family Travel",
+            62: "Educational Tour",
+            63: "Award Medal & Citation",
+            64: "Group Photograph",
+            65: "Memorable Moment",
+            66: "Closing Memory from Biodata"
+        };
+
+        const galleryGrid = document.getElementById('galleryGrid');
+
+        for (let i = 1; i <= 66; i++) {
+            const caption = captions[i] || `Photo ${i}`;
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.innerHTML = `
+                <img src="images/image${i}.jpeg" 
+                     alt="${caption}" 
+                     loading="lazy"
+                     onclick="openLightbox(this.src)"
+                     onerror="this.parentElement.style.display='none'">
+                <div class="caption">${caption}</div>
+            `;
+            galleryGrid.appendChild(div);
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
